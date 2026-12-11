@@ -52,7 +52,7 @@ env:
   RENOVATE_PLATFORM: github
   RENOVATE_PLATFORM_COMMIT: true
   # renovate: datasource=docker depName=ghcr.io/renovatebot/renovate
-  WORKFLOW_RENOVATE_VERSION: '44'
+  WORKFLOW_RENOVATE_VERSION: '45'
 
 jobs:
   renovate:
