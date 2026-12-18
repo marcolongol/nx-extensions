@@ -3,14 +3,8 @@
   extends: [
     'github>marcolongol/renovate-config:default.json5',
     'github>marcolongol/renovate-config:automerge-minor.json5',
-    // Updates `# renovate:` annotated versions in workflows (WORKFLOW_RENOVATE_VERSION)
-    'customManagers:githubActionsVersions',
     ':maintainLockFilesWeekly',
   ],
-
-  // main requires up-to-date branches, so automerge would stall once a PR
-  // falls behind
-  rebaseWhen: 'behind-base-branch',
 
   // Batch updates once a week instead of hourly, a few PRs at a time
   schedule: ['before 6am on monday'],
