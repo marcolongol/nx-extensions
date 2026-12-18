@@ -30,12 +30,25 @@ jobs:
         with:
           fetch-depth: 1
 
+      # Only this step sees the Connect token; the key comes back as a masked
+      # step output, so the review step never gets the token in its env
+      - name: Load Anthropic API key
+        id: op
+        uses: 1password/load-secrets-action@55bb48c218ea7595f76ba4566718d9d09d9ab9c8 # v5
+        with:
+          export-env: false
+          # 1Password CLI has no Renovate datasource; bump manually
+          version: '2.42.0'
+        env:
+          OP_CONNECT_HOST: ${{ secrets.OP_CONNECT_HOST }}
+          OP_CONNECT_TOKEN: ${{ secrets.OP_CONNECT_TOKEN }}
+          ANTHROPIC_API_KEY: op://homelab/CLAUDE/GITHUB_CI_KEY
+
       - name: Review with Claude
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         with:
-          # Set by `claude /install-github-app`, or `claude setup-token` and a
-          # repo secret with this name
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Console API key, kept in 1Password and loaded above
+          anthropic_api_key: ${{ steps.op.outputs.ANTHROPIC_API_KEY }}
           # Renovate runs as this GitHub App; only it may trigger a review
           allowed_bots: marcolongol[bot]
           prompt: |
