@@ -7,7 +7,6 @@
     'customManagers:githubActionsVersions',
     ':maintainLockFilesWeekly',
   ],
-  gitAuthor: 'marcolongol-bot <166586793+marcolongol-bot[bot]@users.noreply.github.com>',
 
   // main requires up-to-date branches, so automerge would stall once a PR
   // falls behind
