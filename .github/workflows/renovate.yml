@@ -39,7 +39,7 @@ concurrency:
 
 jobs:
   renovate:
-    uses: marcolongol/renovate-config/.github/workflows/renovate.yaml@main
+    uses: marcolongol/renovate-config/.github/workflows/renovate.yaml@8a7922bf6aa8c339367eb4eaa7d06c43e61959e7 # main
     permissions:
       contents: read
     with:
