@@ -35,7 +35,7 @@ jobs:
         with:
           # Set by `claude /install-github-app`, or `claude setup-token` and a
           # repo secret with this name
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           # Renovate runs as this GitHub App; only it may trigger a review
           allowed_bots: marcolongol[bot]
           prompt: |
