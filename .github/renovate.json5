@@ -5,17 +5,12 @@
     'github>marcolongol/renovate-config:automerge-minor.json5',
     // Updates `# renovate:` annotated versions in workflows (WORKFLOW_RENOVATE_VERSION)
     'customManagers:githubActionsVersions',
-    // Pin GitHub Actions to commit SHAs (the tag stays as a comment)
-    'helpers:pinGitHubActionDigests',
-    // Wait 3 days before proposing a new npm release, so a compromised
-    // release has a chance to be pulled before it can be automerged
-    'security:minimumReleaseAgeNpm',
     ':maintainLockFilesWeekly',
   ],
   gitAuthor: 'marcolongol-bot <166586793+marcolongol-bot[bot]@users.noreply.github.com>',
 
-  // The shared default only rebases conflicted branches, but main requires
-  // up-to-date branches, so automerge would stall once a PR falls behind
+  // main requires up-to-date branches, so automerge would stall once a PR
+  // falls behind
   rebaseWhen: 'behind-base-branch',
 
   // Batch updates once a week instead of hourly, a few PRs at a time
