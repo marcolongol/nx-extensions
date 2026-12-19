@@ -21,8 +21,6 @@ permissions:
   contents: read
 
 jobs:
-  # The job id is the required status check on main; keep it in sync with
-  # the branch ruleset when renaming
   main:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -50,3 +48,22 @@ jobs:
 
       - run: pnpm exec nx format:check
       - run: pnpm exec nx affected -t lint test build e2e --parallel 3
+
+  # The one check the main ruleset requires. It passes only when every job
+  # above passed, so adding or renaming a job never needs a ruleset change.
+  check:
+    name: Check
+    if: always()
+    needs: [main]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: All jobs passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = success ] || exit 1
+          done
