@@ -1,0 +1,32 @@
+---
+# Claude reviews each pull request once, and answers PR comments that say
+# @claude from the owner, members or collaborators. The work happens in the
+# shared workflow in marcolongol/.github; only the triggers and the sentence
+# about this repo live here.
+name: Claude
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  pull_request_review:
+    types: [submitted]
+
+permissions: {}
+
+jobs:
+  claude:
+    uses: marcolongol/.github/.github/workflows/claude.yaml@3c53d90798188596453d1ccc89b674897d35b4b3 # main
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    with:
+      repo-context: >-
+        nx-extensions publishes Nx plugins to npm. Follow CONTRIBUTING.md, and flag changes that need a breaking-change (!) commit or a migration.
+    secrets:
+      OP_CONNECT_HOST: ${{ secrets.OP_CONNECT_HOST }}
+      OP_CONNECT_TOKEN: ${{ secrets.OP_CONNECT_TOKEN }}

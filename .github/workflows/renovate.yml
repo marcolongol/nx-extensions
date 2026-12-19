@@ -1,6 +1,6 @@
 ---
 # yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
-# Runs the shared Renovate workflow from marcolongol/renovate-config. Only the
+# Runs the shared Renovate workflow from marcolongol/.github. Only the
 # triggers and the options below are specific to this repo.
 name: Renovate
 
@@ -39,7 +39,7 @@ concurrency:
 
 jobs:
   renovate:
-    uses: marcolongol/renovate-config/.github/workflows/renovate.yaml@8a7922bf6aa8c339367eb4eaa7d06c43e61959e7 # main
+    uses: marcolongol/.github/.github/workflows/renovate.yaml@3c53d90798188596453d1ccc89b674897d35b4b3 # main
     permissions:
       contents: read
     with:
