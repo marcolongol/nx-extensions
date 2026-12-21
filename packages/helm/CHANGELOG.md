@@ -1,3 +1,17 @@
+## 2.0.1 (2026-12-21)
+
+### 🩹 Fixes
+
+- **helm:** depend on @nx/devkit directly and drop the nx peer dependency ([9945386](https://github.com/marcolongol/nx-extensions/commit/9945386))
+
+### 🧱 Updated Dependencies
+
+- Updated core to 2.0.1
+
+### ❤️ Thank You
+
+- Lucas Marcolongo @marcolongol
+
 # 2.0.0 (2026-11-23)
 
 ### 🚀 Features
