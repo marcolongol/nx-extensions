@@ -81,7 +81,7 @@ describe('helm', () => {
 
     // Install the plugin the global setup published to the local registry.
     // @nx/devkit is pinned to the workspace's Nx version: npm would otherwise
-    // pick the newest one in the plugin's peer range, which needs a newer Nx.
+    // pick the newest one in the plugin's range, which needs a newer Nx.
     run(
       `npm install @nx-extensions/helm@e2e @nx/devkit@${nxVersion}`,
       workspaceDirectory,
