@@ -46,7 +46,7 @@
     "ts-jest": "29.4.15",
     "ts-node": "10.9.2",
     "typescript": "6.0.3",
-    "verdaccio": "6.11.5"
+    "verdaccio": "7.2.0"
   },
   "$schema": "https://json.schemastore.org/package",
   "nx": {
